@@ -98,6 +98,10 @@ class _AnaSayfaState extends State<AnaSayfa> {
                 Padding(
                   padding: const EdgeInsets.all(16),
                   child: TextField(
+  cursorColor: const Color(0xFFB85C70),
+  style: const TextStyle(
+    color: Color(0xFF49383A),
+  ),
                     decoration: InputDecoration(
                       hintText: 'Ürün ara...',
                       prefixIcon: const Icon(Icons.search),
