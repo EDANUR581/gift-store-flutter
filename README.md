@@ -58,3 +58,17 @@ Edanur Öztürk
 
 ## Proje Türü
 Flutter Mobil Uygulama – Mini Katalog
+
+## Ekran Görüntüleri
+
+### Ana Sayfa
+![Ana Sayfa](screenshots/gift-store-ana-sayfa.png.png)
+
+### Ürün Arama
+![Ürün Arama](screenshots/gift-store-arama.png.png)
+
+### Ürün Arama 2
+![Ürün Arama 2](screenshots/gift-store-arama2.png.png)
+
+### Ürün Detay
+![Ürün Detay](screenshots/gift-store-detay.png.png)
