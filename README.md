@@ -11,6 +11,9 @@ Gift Store, Flutter ve Dart kullanılarak geliştirilmiş bir mobil ürün katal
 - REST API
 - JSON
 
+## Flutter Sürümü
+Flutter 3.50.3 (stable)
+
 ## Özellikler
 - API üzerinden ürünleri listeleme
 - Ürünleri GridView ile gösterme
