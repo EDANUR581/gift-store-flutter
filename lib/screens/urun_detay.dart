@@ -1,0 +1,152 @@
+
+import 'package:flutter/material.dart';
+import '../models/urun.dart';
+
+class UrunDetay extends StatefulWidget {
+  final Urun urun;
+
+  const UrunDetay({
+    super.key,
+    required this.urun,
+  });
+
+  @override
+  State<UrunDetay> createState() => _UrunDetayState();
+}
+
+class _UrunDetayState extends State<UrunDetay> {
+  bool sepetteMi = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final urun = widget.urun;
+
+    return Scaffold(
+      backgroundColor: const Color(0xFFFFF8F2),
+      appBar: AppBar(
+        title: const Text('Ürün Detayı'),
+        backgroundColor: const Color(0xFFB85C70),
+        foregroundColor: Colors.white,
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              width: double.infinity,
+              height: 280,
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: Image.network(
+                urun.resim,
+                fit: BoxFit.contain,
+              ),
+            ),
+
+            const SizedBox(height: 20),
+
+            Text(
+              urun.isim,
+              style: const TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+                color: Color(0xFF49383A),
+              ),
+            ),
+
+            const SizedBox(height: 8),
+
+            Text(
+              urun.slogan,
+              style: const TextStyle(
+                fontSize: 16,
+                color: Color(0xFF806D70),
+              ),
+            ),
+
+            const SizedBox(height: 16),
+
+            Text(
+              urun.fiyat,
+              style: const TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+                color: Color(0xFFB85C70),
+              ),
+            ),
+
+            const SizedBox(height: 20),
+
+            const Text(
+              'Ürün Açıklaması',
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: Color(0xFF49383A),
+              ),
+            ),
+
+            const SizedBox(height: 8),
+
+            Text(
+              urun.aciklama,
+              style: const TextStyle(
+                fontSize: 15,
+                height: 1.5,
+                color: Color(0xFF49383A),
+              ),
+            ),
+
+            const SizedBox(height: 25),
+
+            SizedBox(
+              width: double.infinity,
+              height: 55,
+              child: ElevatedButton.icon(
+                onPressed: () {
+                  setState(() {
+                    sepetteMi = !sepetteMi;
+                  });
+                },
+                icon: Icon(
+                  sepetteMi
+                      ? Icons.remove_shopping_cart
+                      : Icons.shopping_cart,
+                ),
+                label: Text(
+                  sepetteMi ? 'Sepetten Çıkar' : 'Sepete Ekle',
+                ),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: sepetteMi
+                      ? Colors.green
+                      : const Color(0xFFB85C70),
+                  foregroundColor: Colors.white,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                ),
+              ),
+            ),
+
+            if (sepetteMi) ...[
+              const SizedBox(height: 12),
+              const Center(
+                child: Text(
+                  'Ürün sepetinize eklendi!',
+                  style: TextStyle(
+                    color: Colors.green,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
