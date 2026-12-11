@@ -1,17 +1,60 @@
-# mini_katalog
 
-A new Flutter project.
+# Gift Store – Flutter Mini Katalog Uygulaması
 
-## Getting Started
+## Proje Hakkında
+Gift Store, Flutter ve Dart kullanılarak geliştirilmiş bir mobil ürün katalog uygulamasıdır. Kullanıcılar ürünleri görüntüleyebilir, arama yapabilir ve ürün detaylarını inceleyebilir.
 
-This project is a starting point for a Flutter application.
+## Kullanılan Teknolojiler
+- Flutter
+- Dart
+- Material Design
+- REST API
+- JSON
 
-A few resources to get you started if this is your first Flutter project:
+## Özellikler
+- API üzerinden ürünleri listeleme
+- Ürünleri GridView ile gösterme
+- Ürün arama ve filtreleme
+- Ürün detay sayfası
+- Named Routes ile sayfalar arası geçiş
+- Route arguments ile ürün bilgisi aktarma
+- Sepete ekleme ve çıkarma simülasyonu
+- Pembe ve krem renk teması
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Proje Klasör Yapısı
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```text
+lib/
+  main.dart
+  models/
+    urun.dart
+  screens/
+    urun_detay.dart
+  services/
+    urun_servisi.dart
+
+assets/
+  images/
+    banner.png
+```
+
+## Veri Kaynağı
+Ürünler WantAPI üzerinden alınmaktadır:
+https://wantapi.com/products.php
+
+## Kurulum ve Çalıştırma
+
+Projeyi bilgisayarınıza indirdikten sonra terminalde:
+
+```bash
+flutter pub get
+flutter run
+```
+
+komutlarını çalıştırabilirsiniz.
+
+## Geliştirici
+Edanur Öztürk
+
+## Proje Türü
+Flutter Mobil Uygulama – Mini Katalog
