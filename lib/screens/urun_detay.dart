@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 import '../models/urun.dart';
+import '../services/yerel_depolama.dart';
 
 class UrunDetay extends StatefulWidget {
   final Urun urun;
@@ -16,6 +17,35 @@ class UrunDetay extends StatefulWidget {
 
 class _UrunDetayState extends State<UrunDetay> {
   bool sepetteMi = false;
+    bool favorideMi = false;
+    @override
+void initState() {
+  super.initState();
+  favoriDurumunuYukle();
+}
+
+Future<void> favoriDurumunuYukle() async {
+  final favoriler = await YerelDepolama.listeOku('favoriler');
+
+  setState(() {
+    favorideMi = favoriler.contains(widget.urun.id);
+  });
+}
+Future<void> favoriDegistir() async {
+  final favoriler = await YerelDepolama.listeOku('favoriler');
+
+  if (favoriler.contains(widget.urun.id)) {
+    favoriler.remove(widget.urun.id);
+  } else {
+    favoriler.add(widget.urun.id);
+  }
+
+  await YerelDepolama.listeKaydet('favoriler', favoriler);
+
+  setState(() {
+    favorideMi = favoriler.contains(widget.urun.id);
+  });
+}
 
   @override
   Widget build(BuildContext context) {
@@ -24,10 +54,19 @@ class _UrunDetayState extends State<UrunDetay> {
     return Scaffold(
       backgroundColor: const Color(0xFFFFF8F2),
       appBar: AppBar(
-        title: const Text('Ürün Detayı'),
-        backgroundColor: const Color(0xFFB85C70),
-        foregroundColor: Colors.white,
+  title: const Text('Ürün Detayı'),
+  backgroundColor: const Color(0xFFB85C70),
+  foregroundColor: Colors.white,
+  actions: [
+    IconButton(
+      onPressed: favoriDegistir,
+      icon: Icon(
+        favorideMi ? Icons.favorite : Icons.favorite_border,
+        color: Colors.white,
       ),
+    ),
+  ],
+),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(

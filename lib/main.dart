@@ -1,10 +1,10 @@
-
 import 'package:flutter/material.dart';
 import 'services/urun_servisi.dart';
 import 'screens/urun_detay.dart';
 import 'models/urun.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
   runApp(const MyApp());
 }
 
@@ -15,13 +15,14 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       initialRoute: '/',
-routes: {
-  '/': (context) => const AnaSayfa(),
-  '/detay': (context) {
-    final urun = ModalRoute.of(context)!.settings.arguments as Urun;
-    return UrunDetay(urun: urun);
-  },
-},
+      routes: {
+        '/': (context) => const AnaSayfa(),
+        '/detay': (context) {
+          final urun =
+              ModalRoute.of(context)!.settings.arguments as Urun;
+          return UrunDetay(urun: urun);
+        },
+      },
       debugShowCheckedModeBanner: false,
       title: 'Gift Store',
       theme: ThemeData(
@@ -42,7 +43,6 @@ routes: {
           ),
         ),
       ),
-    
     );
   }
 }
@@ -98,10 +98,10 @@ class _AnaSayfaState extends State<AnaSayfa> {
                 Padding(
                   padding: const EdgeInsets.all(16),
                   child: TextField(
-  cursorColor: const Color(0xFFB85C70),
-  style: const TextStyle(
-    color: Color(0xFF49383A),
-  ),
+                    cursorColor: const Color(0xFFB85C70),
+                    style: const TextStyle(
+                      color: Color(0xFF49383A),
+                    ),
                     decoration: InputDecoration(
                       hintText: 'Ürün ara...',
                       prefixIcon: const Icon(Icons.search),
@@ -152,11 +152,11 @@ class _AnaSayfaState extends State<AnaSayfa> {
 
                     return GestureDetector(
                       onTap: () {
-                       Navigator.pushNamed(
-  context,
-  '/detay',
-  arguments: urun,
-);
+                        Navigator.pushNamed(
+                          context,
+                          '/detay',
+                          arguments: urun,
+                        );
                       },
                       child: Card(
                         child: Column(
