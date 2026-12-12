@@ -19,9 +19,11 @@ class _UrunDetayState extends State<UrunDetay> {
   bool sepetteMi = false;
     bool favorideMi = false;
     @override
+@override
 void initState() {
   super.initState();
   favoriDurumunuYukle();
+  sepetDurumunuYukle();
 }
 
 Future<void> favoriDurumunuYukle() async {
@@ -29,6 +31,15 @@ Future<void> favoriDurumunuYukle() async {
 
   setState(() {
     favorideMi = favoriler.contains(widget.urun.id);
+  });
+}
+Future<void> sepetDurumunuYukle() async {
+  final sepet = await YerelDepolama.listeOku('sepet');
+
+  if (!mounted) return;
+
+  setState(() {
+    sepetteMi = sepet.contains(widget.urun.id);
   });
 }
 Future<void> favoriDegistir() async {
@@ -46,7 +57,23 @@ Future<void> favoriDegistir() async {
     favorideMi = favoriler.contains(widget.urun.id);
   });
 }
+Future<void> sepetiDegistir() async {
+  final sepet = await YerelDepolama.listeOku('sepet');
 
+  if (sepet.contains(widget.urun.id)) {
+    sepet.remove(widget.urun.id);
+  } else {
+    sepet.add(widget.urun.id);
+  }
+
+  await YerelDepolama.listeKaydet('sepet', sepet);
+
+  if (!mounted) return;
+
+  setState(() {
+    sepetteMi = sepet.contains(widget.urun.id);
+  });
+}
   @override
   Widget build(BuildContext context) {
     final urun = widget.urun;
@@ -146,11 +173,7 @@ Future<void> favoriDegistir() async {
               width: double.infinity,
               height: 55,
               child: ElevatedButton.icon(
-                onPressed: () {
-                  setState(() {
-                    sepetteMi = !sepetteMi;
-                  });
-                },
+               onPressed: sepetiDegistir,
                 icon: Icon(
                   sepetteMi
                       ? Icons.remove_shopping_cart
